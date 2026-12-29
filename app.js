@@ -24,7 +24,6 @@
     klok: document.getElementById('klok'),
     pill: document.getElementById('status-pill'),
     pillTekst: document.getElementById('pill-tekst'),
-    titel: document.getElementById('titel'),
     inleiding: document.getElementById('inleiding'),
     mascotTitel: document.getElementById('mascot-titel'),
     infobalk: document.getElementById('infobalk'),
@@ -175,18 +174,6 @@
     return { status: status, kaarten: kaarten, focus: focus };
   }
 
-  function maakTitel(regel1, regel2) {
-    const titel = elementen.titel;
-    titel.textContent = '';
-    const eerste = document.createElement('span');
-    eerste.textContent = regel1;
-    const tweede = document.createElement('span');
-    tweede.textContent = regel2;
-    titel.appendChild(eerste);
-    titel.appendChild(document.createElement('br'));
-    titel.appendChild(tweede);
-  }
-
   function tekstenVoor(toestand) {
     const status = toestand.status;
     const focus = toestand.focus;
@@ -258,8 +245,6 @@
 
     elementen.pill.dataset.status = toestand.status;
     elementen.pillTekst.textContent = teksten.pill;
-
-    maakTitel(teksten.kop[0], teksten.kop[1]);
     elementen.inleiding.textContent = teksten.inleiding;
     elementen.mascotTitel.textContent = ALT_TEKST[toestand.status];
 

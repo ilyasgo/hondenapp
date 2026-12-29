@@ -1,5 +1,5 @@
 /* Hondenapp service worker: app-schil offline beschikbaar, netwerk eerst voor eigen bestanden. */
-const CACHE_NAAM = 'hondenapp-v2';
+const CACHE_NAAM = 'hondenapp-v3';
 const KERN = [
   './',
   './index.html',
@@ -7,6 +7,10 @@ const KERN = [
   './app.js',
   './manifest.json',
   './icon.svg',
+  './apple-touch-icon.png',
+  './icons/192.png',
+  './icons/512.png',
+  './icons/512-maskable.png',
   './fonts/Baloo2.woff2',
   './fonts/Nunito.woff2'
 ];

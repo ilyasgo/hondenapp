@@ -3,11 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Houd bij of je hond zijn ochtend- en avondeten heeft gekregen.">
+  <meta name="description" content="Houd eenvoudig bij of je hond zijn ochtendeten om 10:00 en avondeten om 22:00 heeft gekregen. Vink aan en krijg een melding.">
+  <link rel="canonical" href="https://ilyasgo.github.io/hondenapp/">
+  <meta property="og:title" content="Hondenapp: ochtend- en avondeten bijhouden">
+  <meta property="og:description" content="Houd eenvoudig bij of je hond zijn ochtendeten om 10:00 en avondeten om 22:00 heeft gekregen. Vink aan en krijg een melding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilyasgo.github.io/hondenapp/">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" id="theme-color" content="#FFF6E9">
-  <title>Hondenapp</title>
+  <title>Hondenapp: ochtend- en avondeten bijhouden</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preload" href="./fonts/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
@@ -30,12 +37,12 @@
         <time class="klok" id="klok" datetime="">10:07</time>
       </header>
 
-      <p class="statuspill laad" id="status-pill" data-status="wachten" style="--i:1">
+      <p class="statuspill laad" id="status-pill" data-status="wachten" aria-live="polite" style="--i:1">
         <svg class="pill-vink" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span id="pill-tekst">NU / OCHTEND</span>
       </p>
 
-      <h1 class="titel laad" id="titel" style="--i:2"><span>Nog geen</span><br><span>ochtendeten</span></h1>
+      <h1 class="titel laad" id="titel" style="--i:2">Hondenapp: hond eten bijhouden</h1>
       <p class="inleiding laad" id="inleiding" style="--i:3">Je hond heeft nog niet gegeten. Geef het eten en vink het aan.</p>
 
       <section class="kaart-mascotte laad" id="mascottekaart" style="--i:4" aria-labelledby="mascot-titel">
