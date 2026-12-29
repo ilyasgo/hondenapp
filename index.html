@@ -4,55 +4,269 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Houd bij of je hond zijn ochtend- en avondeten heeft gekregen.">
-  <meta name="theme-color" content="#FFF6E9">
+  <meta name="theme-color" id="theme-color" content="#FFF6E9">
   <title>Hondenapp</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="preload" href="./fonts/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
-<body>
-  <div class="app" id="app" data-status="wachten">
-    <header class="kop">
-      <p class="merk">Hondenapp</p>
-      <h1>Voeding vandaag</h1>
-    </header>
-
-    <main class="inhoud">
-      <section class="statuskaart" aria-labelledby="status-titel">
-        <p class="status-etiket" id="status-titel">Status</p>
-        <p class="status-waarde" id="status-waarde" data-status="wachten">Nog wachten</p>
-      </section>
-
-      <section class="maaltijd maaltijd-ochtend" data-meal="ochtend" data-state="wachten" aria-labelledby="ochtend-titel">
-        <div class="maaltijd-kop">
-          <h2 id="ochtend-titel">Ochtendeten</h2>
-          <p class="deadline">Voor 10:00</p>
-        </div>
-        <p class="maaltijd-status" data-role="state" data-state="wachten">Nog wachten</p>
-        <button class="knop knop-geef" type="button" data-action="toggle" data-meal="ochtend" aria-pressed="false">Geef ochtendeten</button>
-      </section>
-
-      <section class="maaltijd maaltijd-avond" data-meal="avond" data-state="wachten" aria-labelledby="avond-titel">
-        <div class="maaltijd-kop">
-          <h2 id="avond-titel">Avondeten</h2>
-          <p class="deadline">Voor 22:00</p>
-        </div>
-        <p class="maaltijd-status" data-role="state" data-state="wachten">Nog wachten</p>
-        <button class="knop knop-geef" type="button" data-action="toggle" data-meal="avond" aria-pressed="false">Geef avondeten</button>
-      </section>
-
-      <div class="berichten" aria-live="polite">
-        <p class="bericht" id="melding" role="status"></p>
-        <p class="bericht bericht-fout" id="foutmelding" role="alert" hidden></p>
+<body data-thema="dag">
+  <div class="omhulsel" id="omhulsel">
+    <main class="scherm" id="app" data-status="wachten" aria-label="Hondenapp">
+      <div class="decor" aria-hidden="true">
+        <svg class="sterren sterren-basis" viewBox="0 0 390 844" focusable="false">
+          <circle cx="18" cy="52" r="1.4" opacity=".62"/><circle cx="72" cy="118" r="1" opacity=".55"/><circle cx="132" cy="64" r="1.6" opacity=".7"/><circle cx="186" cy="142" r="1" opacity=".5"/><circle cx="244" cy="44" r="1.5" opacity=".65"/><circle cx="286" cy="180" r="1.1" opacity=".58"/><circle cx="348" cy="152" r="1.7" opacity=".72"/><circle cx="372" cy="70" r="1" opacity=".55"/><circle cx="44" cy="196" r="1.3" opacity=".6"/><circle cx="102" cy="238" r="1.6" opacity=".68"/><circle cx="308" cy="246" r="1.4" opacity=".62"/><circle cx="352" cy="306" r="1" opacity=".5"/><circle cx="24" cy="292" r="1.5" opacity=".64"/><circle cx="164" cy="264" r="1.1" opacity=".52"/><circle cx="226" cy="222" r="1.7" opacity=".72"/><circle cx="376" cy="396" r="1.2" opacity=".56"/><circle cx="14" cy="468" r="1.6" opacity=".66"/><circle cx="66" cy="612" r="1.1" opacity=".5"/><circle cx="144" cy="634" r="1.5" opacity=".6"/><circle cx="232" cy="620" r="1.2" opacity=".54"/><circle cx="320" cy="638" r="1.6" opacity=".64"/><circle cx="372" cy="566" r="1" opacity=".5"/><circle cx="30" cy="704" r="1.3" opacity=".52"/><circle cx="110" cy="748" r="1.5" opacity=".56"/><circle cx="286" cy="764" r="1.2" opacity=".5"/><circle cx="356" cy="712" r="1.6" opacity=".58"/><circle cx="54" cy="808" r="1.1" opacity=".45"/><circle cx="196" cy="806" r="1.4" opacity=".5"/><circle cx="332" cy="818" r="1" opacity=".42"/><circle cx="150" cy="196" r="1" opacity=".5"/><circle cx="210" cy="330" r="1.2" opacity=".55"/><circle cx="122" cy="560" r="1" opacity=".5"/><circle cx="248" cy="700" r="1.3" opacity=".52"/><circle cx="82" cy="412" r="1.1" opacity=".48"/><circle cx="362" cy="238" r="1.2" opacity=".55"/>
+        </svg>
+        <svg class="sterren sterren-extra" viewBox="0 0 390 844" focusable="false">
+          <circle cx="38" cy="118" r="1.8" opacity=".72"/><circle cx="96" cy="176" r="1.3" opacity=".68"/><circle cx="158" cy="94" r="1.5" opacity=".7"/><circle cx="214" cy="168" r="2" opacity=".75"/><circle cx="270" cy="112" r="1.2" opacity=".65"/><circle cx="330" cy="214" r="1.6" opacity=".72"/><circle cx="26" cy="386" r="1.9" opacity=".7"/><circle cx="70" cy="462" r="1.3" opacity=".62"/><circle cx="356" cy="472" r="1.7" opacity=".7"/><circle cx="130" cy="430" r="1.2" opacity=".6"/><circle cx="302" cy="548" r="1.5" opacity=".66"/><circle cx="52" cy="660" r="1.6" opacity=".64"/><circle cx="178" cy="612" r="1.2" opacity=".58"/><circle cx="252" cy="670" r="1.8" opacity=".68"/><circle cx="338" cy="770" r="1.3" opacity=".58"/><circle cx="92" cy="784" r="1.4" opacity=".55"/><circle cx="374" cy="330" r="1.4" opacity=".65"/><circle cx="16" cy="584" r="1.2" opacity=".55"/>
+        </svg>
+        <span class="maan"><span class="krater krater-a"></span><span class="krater krater-b"></span></span>
       </div>
 
-      <section class="meldingen" aria-label="Meldingen">
-        <button class="knop knop-secundair" id="notificaties-knop" type="button" data-action="notifications">Meldingen aanzetten</button>
-        <p class="hint" id="notificatie-status">Meldingen staan uit.</p>
-        <p class="hint">Meldingen werken alleen als de app open of recent gebruikt is.</p>
+      <header class="bovenbalk laad" style="--i:0">
+        <span class="merk">Hondenapp</span>
+        <time class="klok" id="klok" datetime="">10:07</time>
+      </header>
+
+      <p class="statuspill laad" id="status-pill" data-status="wachten" style="--i:1">
+        <svg class="pill-vink" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.4 L6.6 12 L13 4.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="pill-tekst">NU / OCHTEND</span>
+      </p>
+
+      <h1 class="titel laad" id="titel" style="--i:2"><span>Nog geen</span><br><span>ochtendeten</span></h1>
+      <p class="inleiding laad" id="inleiding" style="--i:3">Je hond heeft nog niet gegeten. Geef het eten en vink het aan.</p>
+
+      <section class="kaart-mascotte laad" id="mascottekaart" style="--i:4" aria-labelledby="mascot-titel">
+        <span class="glow" aria-hidden="true"></span>
+
+        <svg class="mascot" id="mascot" viewBox="0 0 512 640" role="img" aria-labelledby="mascot-titel" xmlns="http://www.w3.org/2000/svg">
+          <title id="mascot-titel">Spaanse waterhond met krullende bruine vacht die hoopvol naar boven kijkt, voor een lege voerbak.</title>
+
+          <g id="staart">
+            <path d="M330 470 C390 485 445 420 432 345 C424 300 392 282 374 300" fill="none" stroke="var(--fur)" stroke-width="34" stroke-linecap="round"/>
+            <circle cx="374" cy="300" r="24" class="fur"/>
+            <path d="M360 292 C368 286 380 290 384 300 C387 309 381 316 372 316 C365 316 360 310 360 302" class="spiral"/>
+          </g>
+
+          <g>
+            <rect x="140" y="462" width="58" height="118" rx="28" class="fur"/>
+            <rect x="224" y="452" width="62" height="128" rx="30" class="fur"/>
+            <rect x="312" y="452" width="62" height="128" rx="30" class="fur"/>
+            <rect x="386" y="462" width="58" height="118" rx="28" class="fur"/>
+            <ellipse cx="169" cy="582" rx="38" ry="22" class="fur"/>
+            <ellipse cx="255" cy="584" rx="40" ry="23" class="fur"/>
+            <ellipse cx="343" cy="584" rx="40" ry="23" class="fur"/>
+            <ellipse cx="415" cy="582" rx="38" ry="22" class="fur"/>
+          </g>
+
+          <path d="M260 210 C210 210 175 250 170 310 C165 370 180 440 215 490 C240 520 285 525 315 495 C350 460 360 380 345 310 C335 255 305 210 260 210 Z" class="fur"/>
+
+          <g id="lichaamslokken">
+            <circle cx="208" cy="330" r="18" class="curl-light"/>
+            <path d="M198 326 C204 320 214 324 214 332 C214 340 204 344 198 338" class="spiral"/>
+            <circle cx="252" cy="382" r="16" class="curl-light"/>
+            <path d="M244 378 C250 372 260 376 260 384 C260 392 250 396 244 390" class="spiral"/>
+            <circle cx="304" cy="338" r="18" class="curl-light"/>
+            <path d="M294 334 C300 328 310 332 310 340 C310 348 300 352 294 346" class="spiral"/>
+            <circle cx="224" cy="432" r="16" class="curl-light"/>
+            <path d="M216 428 C222 422 232 426 232 434 C232 442 222 446 216 440" class="spiral"/>
+            <circle cx="292" cy="442" r="17" class="curl-light"/>
+            <path d="M284 438 C290 432 300 436 300 444 C300 452 290 456 284 450" class="spiral"/>
+            <circle cx="194" cy="392" r="13" class="curl-light"/>
+            <path d="M188 389 C193 384 201 388 201 395 C201 402 193 406 188 400" class="spiral"/>
+          </g>
+
+          <g id="ore-link">
+            <path d="M172 246 L88 372 L142 442 L206 330 Z" class="fur"/>
+            <circle cx="128" cy="404" r="18" class="curl"/>
+            <circle cx="158" cy="428" r="16" class="curl"/>
+            <circle cx="186" cy="414" r="14" class="curl"/>
+          </g>
+          <g id="ore-rechts">
+            <path d="M340 246 L424 372 L370 442 L306 330 Z" class="fur"/>
+            <circle cx="384" cy="404" r="18" class="curl"/>
+            <circle cx="354" cy="428" r="16" class="curl"/>
+            <circle cx="326" cy="414" r="14" class="curl"/>
+          </g>
+
+          <ellipse cx="260" cy="270" rx="142" ry="152" class="fur"/>
+
+          <g id="kopkrullen">
+            <circle cx="176" cy="172" r="24" class="curl"/>
+            <circle cx="214" cy="142" r="26" class="curl"/>
+            <circle cx="260" cy="130" r="28" class="curl"/>
+            <circle cx="306" cy="142" r="26" class="curl"/>
+            <circle cx="344" cy="172" r="24" class="curl"/>
+            <circle cx="146" cy="238" r="22" class="curl"/>
+            <circle cx="374" cy="238" r="22" class="curl"/>
+            <circle cx="138" cy="318" r="20" class="curl"/>
+            <circle cx="382" cy="318" r="20" class="curl"/>
+            <path d="M246 150 C254 142 268 146 268 156 C268 165 256 169 248 163" class="spiral"/>
+            <path d="M318 190 C326 182 340 186 340 196 C340 205 328 209 320 203" class="spiral"/>
+            <path d="M188 268 C196 260 210 264 210 274 C210 283 198 287 190 281" class="spiral"/>
+          </g>
+
+          <g id="ogen">
+            <g id="ogen-open">
+              <ellipse class="eye ink" cx="214" cy="278" rx="20" ry="27"/>
+              <circle class="eye" cx="207" cy="268" r="7" fill="#FFFFFF"/>
+              <ellipse class="eye ink" cx="306" cy="278" rx="20" ry="27"/>
+              <circle class="eye" cx="299" cy="268" r="7" fill="#FFFFFF"/>
+              <ellipse cx="214" cy="262" rx="27" ry="20" class="fur"/>
+              <ellipse cx="306" cy="262" rx="27" ry="20" class="fur"/>
+            </g>
+            <g id="ogen-blij">
+              <path d="M192 282 Q214 258 236 282" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M284 282 Q306 258 328 282" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+            </g>
+            <g id="ogen-hongerig">
+              <ellipse class="eye ink" cx="214" cy="288" rx="17" ry="22"/>
+              <ellipse class="eye ink" cx="306" cy="288" rx="17" ry="22"/>
+              <path d="M196 250 Q214 242 232 250" fill="none" stroke="var(--fur-dark)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M288 250 Q306 242 324 250" fill="none" stroke="var(--fur-dark)" stroke-width="10" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g>
+            <ellipse cx="260" cy="360" rx="82" ry="55" class="fur-light"/>
+            <path d="M260 322 C274 322 286 332 286 344 C286 360 260 376 260 376 C260 376 234 360 234 344 C234 332 246 322 260 322 Z" class="ink"/>
+            <path d="M260 376 L260 392" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M228 398 Q260 428 292 398" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+          </g>
+
+          <g id="baard">
+            <path d="M196 392 C184 436 212 486 258 496 C304 506 338 462 332 410 C328 382 304 372 260 372 C216 372 204 380 196 392 Z" class="fur"/>
+            <circle cx="226" cy="474" r="18" class="curl"/>
+            <circle cx="260" cy="490" r="20" class="curl"/>
+            <circle cx="294" cy="474" r="18" class="curl"/>
+          </g>
+
+          <g id="snor">
+            <path d="M188 360 C164 352 148 372 164 392 C176 406 198 400 204 382" fill="none" stroke="var(--fur-dark)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M332 360 C356 352 372 372 356 392 C344 406 322 400 316 382" fill="none" stroke="var(--fur-dark)" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="158" cy="392" r="12" class="fur"/>
+            <circle cx="364" cy="392" r="12" class="fur"/>
+          </g>
+        </svg>
+
+        <div class="hartjes" aria-hidden="true">
+          <svg class="hart hart-1" viewBox="0 0 24 24" focusable="false"><path d="M12 21s-8-4.8-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.2-8 11-8 11z"/></svg>
+          <svg class="hart hart-2" viewBox="0 0 24 24" focusable="false"><path d="M12 21s-8-4.8-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.2-8 11-8 11z"/></svg>
+        </div>
+
+        <svg class="triltekens" viewBox="0 0 342 324" aria-hidden="true" focusable="false">
+          <path d="M84 256 L76 276"/><path d="M92 262 L86 280"/><path d="M74 268 L68 284"/>
+          <path d="M258 258 L266 278"/><path d="M266 262 L272 280"/><path d="M276 256 L284 274"/>
+        </svg>
+
+        <svg class="viermateriaal vier-druppel vier-1" style="--vertraging:0ms" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path d="M12 1 L2.8 14.6 L5.6 23.4 Q6.4 25 8.4 25 L15.6 25 Q17.6 25 18.4 23.4 L21.2 14.6 Z"/></svg>
+        <svg class="viermateriaal vier-druppel vier-2" style="--vertraging:60ms" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path d="M12 1 L2.8 14.6 L5.6 23.4 Q6.4 25 8.4 25 L15.6 25 Q17.6 25 18.4 23.4 L21.2 14.6 Z"/></svg>
+        <svg class="viermateriaal vier-druppel vier-3" style="--vertraging:120ms" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path d="M12 1 L2.8 14.6 L5.6 23.4 Q6.4 25 8.4 25 L15.6 25 Q17.6 25 18.4 23.4 L21.2 14.6 Z"/></svg>
+        <svg class="viermateriaal vier-druppel vier-4" style="--vertraging:180ms" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path d="M12 1 L2.8 14.6 L5.6 23.4 Q6.4 25 8.4 25 L15.6 25 Q17.6 25 18.4 23.4 L21.2 14.6 Z"/></svg>
+        <svg class="viermateriaal vier-poot vier-5" style="--vertraging:120ms" viewBox="0 0 32 30" aria-hidden="true" focusable="false"><ellipse cx="16" cy="20.5" rx="11" ry="8"/><circle cx="5.5" cy="9.5" r="3.8"/><circle cx="12" cy="5" r="4"/><circle cx="20" cy="5" r="4"/><circle cx="26.5" cy="9.5" r="3.8"/></svg>
+        <svg class="viermateriaal vier-poot vier-6" style="--vertraging:180ms" viewBox="0 0 32 30" aria-hidden="true" focusable="false"><ellipse cx="16" cy="20.5" rx="11" ry="8"/><circle cx="5.5" cy="9.5" r="3.8"/><circle cx="12" cy="5" r="4"/><circle cx="20" cy="5" r="4"/><circle cx="26.5" cy="9.5" r="3.8"/></svg>
+        <svg class="viermateriaal vier-poot vier-7" style="--vertraging:240ms" viewBox="0 0 32 30" aria-hidden="true" focusable="false"><ellipse cx="16" cy="20.5" rx="11" ry="8"/><circle cx="5.5" cy="9.5" r="3.8"/><circle cx="12" cy="5" r="4"/><circle cx="20" cy="5" r="4"/><circle cx="26.5" cy="9.5" r="3.8"/></svg>
+        <svg class="viermateriaal vier-poot vier-8" style="--vertraging:300ms" viewBox="0 0 32 30" aria-hidden="true" focusable="false"><ellipse cx="16" cy="20.5" rx="11" ry="8"/><circle cx="5.5" cy="9.5" r="3.8"/><circle cx="12" cy="5" r="4"/><circle cx="20" cy="5" r="4"/><circle cx="26.5" cy="9.5" r="3.8"/></svg>
+        <span class="viermateriaal vier-confetti vier-9" style="--vertraging:180ms"></span>
+        <span class="viermateriaal vier-confetti vier-10" style="--vertraging:240ms"></span>
+        <span class="viermateriaal vier-confetti vier-11" style="--vertraging:280ms"></span>
+        <span class="viermateriaal vier-confetti vier-12" style="--vertraging:300ms"></span>
+
+        <div class="kom kom-enkel" aria-hidden="true">
+          <svg class="kom-svg" viewBox="0 0 150 90" focusable="false">
+            <ellipse class="kom-schaduw" cx="75" cy="74" rx="91" ry="15"/>
+            <path class="kom-body" d="M0 6 L10 38 L30 66 L120 66 L140 38 L150 6 Z"/>
+            <ellipse class="kom-rim" cx="75" cy="16" rx="75" ry="16"/>
+            <ellipse class="kom-binnen-leeg" cx="75" cy="15" rx="63" ry="11"/>
+            <g class="kom-vulling">
+              <ellipse class="kom-voer" cx="75" cy="15" rx="63" ry="11"/>
+              <g class="kom-korrels">
+                <ellipse cx="55" cy="11" rx="5.5" ry="4.2"/><ellipse cx="68" cy="14" rx="6" ry="4.5"/><ellipse cx="82" cy="10" rx="5" ry="4"/><ellipse cx="94" cy="13" rx="6" ry="4.5"/><ellipse cx="60" cy="17" rx="5" ry="3.8"/><ellipse cx="74" cy="18" rx="5.5" ry="4"/><ellipse cx="88" cy="17" rx="4.5" ry="3.5"/><ellipse cx="100" cy="9" rx="4" ry="3"/><ellipse cx="46" cy="15" rx="4" ry="3"/><ellipse cx="79" cy="7" rx="4.5" ry="3.4"/><ellipse cx="66" cy="8" rx="4" ry="3"/><ellipse cx="106" cy="14" rx="4" ry="3"/>
+              </g>
+            </g>
+            <path class="kom-arc" d="M145.5 22.9 A73 15 0 0 1 4.5 22.9"/>
+            <g class="kom-vinkje">
+              <circle class="kom-vink-cirkel" cx="138" cy="24" r="18"/>
+              <path class="kom-vink-lijn" d="M130 24 L136 31 L147 17"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="kom kom-klein kom-a" aria-hidden="true">
+          <svg class="kom-svg" viewBox="0 0 128 90" focusable="false">
+            <ellipse class="kom-schaduw" cx="64" cy="67" rx="64" ry="17"/>
+            <path class="kom-body" d="M16 6 L26 32 L46 60 L82 60 L102 32 L112 6 Z"/>
+            <ellipse class="kom-rim" cx="64" cy="16" rx="48" ry="16"/>
+            <ellipse class="kom-binnen-leeg" cx="64" cy="15" rx="36" ry="11"/>
+            <g class="kom-vulling">
+              <ellipse class="kom-voer" cx="64" cy="15" rx="36" ry="11"/>
+              <g class="kom-korrels">
+                <ellipse cx="52" cy="12" rx="5" ry="3.8"/><ellipse cx="61" cy="15" rx="5.5" ry="4.2"/><ellipse cx="70" cy="10" rx="5" ry="3.8"/><ellipse cx="78" cy="14" rx="5.5" ry="4.2"/><ellipse cx="56" cy="17" rx="4.5" ry="3.4"/><ellipse cx="65" cy="18" rx="5" ry="3.8"/><ellipse cx="73" cy="17" rx="4.5" ry="3.4"/><ellipse cx="83" cy="12" rx="4.5" ry="3.4"/><ellipse cx="46" cy="15" rx="4" ry="3"/><ellipse cx="71" cy="8" rx="4" ry="3"/><ellipse cx="58" cy="9" rx="4" ry="3"/><ellipse cx="86" cy="15" rx="4" ry="3"/><ellipse cx="64" cy="12" rx="4.5" ry="3.4"/>
+              </g>
+            </g>
+            <path class="kom-arc" d="M108.4 22.9 A46 15 0 0 1 19.6 22.9"/>
+            <g class="kom-vinkje">
+              <circle class="kom-vink-cirkel" cx="100" cy="24" r="18"/>
+              <path class="kom-vink-lijn" d="M92 24 L98 31 L109 17"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="kom kom-klein kom-b" aria-hidden="true">
+          <svg class="kom-svg" viewBox="0 0 128 90" focusable="false">
+            <ellipse class="kom-schaduw" cx="64" cy="67" rx="64" ry="17"/>
+            <path class="kom-body" d="M16 6 L26 32 L46 60 L82 60 L102 32 L112 6 Z"/>
+            <ellipse class="kom-rim" cx="64" cy="16" rx="48" ry="16"/>
+            <ellipse class="kom-binnen-leeg" cx="64" cy="15" rx="36" ry="11"/>
+            <g class="kom-vulling">
+              <ellipse class="kom-voer" cx="64" cy="15" rx="36" ry="11"/>
+              <g class="kom-korrels">
+                <ellipse cx="52" cy="12" rx="5" ry="3.8"/><ellipse cx="61" cy="15" rx="5.5" ry="4.2"/><ellipse cx="70" cy="10" rx="5" ry="3.8"/><ellipse cx="78" cy="14" rx="5.5" ry="4.2"/><ellipse cx="56" cy="17" rx="4.5" ry="3.4"/><ellipse cx="65" cy="18" rx="5" ry="3.8"/><ellipse cx="73" cy="17" rx="4.5" ry="3.4"/><ellipse cx="83" cy="12" rx="4.5" ry="3.4"/><ellipse cx="46" cy="15" rx="4" ry="3"/><ellipse cx="71" cy="8" rx="4" ry="3"/><ellipse cx="58" cy="9" rx="4" ry="3"/><ellipse cx="86" cy="15" rx="4" ry="3"/><ellipse cx="64" cy="12" rx="4.5" ry="3.4"/>
+              </g>
+            </g>
+            <path class="kom-arc" d="M108.4 22.9 A46 15 0 0 1 19.6 22.9"/>
+            <g class="kom-vinkje">
+              <circle class="kom-vink-cirkel" cx="100" cy="24" r="18"/>
+              <path class="kom-vink-lijn" d="M92 24 L98 31 L109 17"/>
+            </g>
+          </svg>
+        </div>
       </section>
+
+      <div class="infobalk laad" id="infobalk" data-soort="info" style="--i:5">
+        <div class="banner-inhoud">
+          <span class="banner-icoon" aria-hidden="true">
+            <svg class="icoon-klok icoon-klok-een" viewBox="0 0 28 28" focusable="false"><circle cx="14" cy="14" r="11.5" fill="none" stroke="#5B4A3C" stroke-width="3"/><path d="M14 14 L14 7.8 M14 14 L20.2 17.4" fill="none" stroke="#5B4A3C" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="icoon-klok-twee">
+              <svg viewBox="0 0 22 22" focusable="false"><circle cx="11" cy="11" r="8.8" fill="none" stroke="#5B4A3C" stroke-width="2.6"/><path d="M11 11 L11 5.8 M11 11 L15.8 13.6" fill="none" stroke="#5B4A3C" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 22 22" focusable="false"><circle cx="11" cy="11" r="8.8" fill="none" stroke="#5B4A3C" stroke-width="2.6"/><path d="M11 11 L11 5.8 M11 11 L15.8 13.6" fill="none" stroke="#5B4A3C" stroke-width="2.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="icoon-waarschuwing">!</span>
+          </span>
+          <p class="info-tekst" id="info-tekst">Ochtendeten om 10:00</p>
+          <p class="banner-tekst" id="banner-tekst"><span id="banner-regel1">Avondeten gemist om 22:00</span><span id="banner-regel2">Geef het nu en vink aan.</span></p>
+        </div>
+        <span class="banner-overlay" aria-hidden="true"></span>
+        <button class="ongedaan" id="ongedaan" type="button" data-action="undo" hidden>Ongedaan</button>
+      </div>
+
+      <button class="hoofdknop laad" id="hoofdknop" type="button" data-action="primary" data-stijl="primair" data-meal="ochtend" style="--i:6">Geef ochtendeten</button>
+      <p class="onderkant laad" style="--i:7">Je keuze wordt automatisch opgeslagen.</p>
     </main>
+  </div>
+
+  <section class="hulp" aria-labelledby="meldingen-titel">
+    <h2 id="meldingen-titel">Meldingen</h2>
+    <button class="knop-melding" id="notificaties-knop" type="button" data-action="notifications">Meldingen aanzetten</button>
+    <p class="hulp-status" id="notificatie-status">Meldingen staan uit.</p>
+    <p class="hulp-hint">Meldingen werken alleen als de app open of recent gebruikt is.</p>
+  </section>
+
+  <div class="toasts">
+    <p class="toast" id="melding" role="status" aria-live="polite"></p>
+    <p class="toast toast-fout" id="foutmelding" role="alert" hidden></p>
   </div>
 
   <noscript>

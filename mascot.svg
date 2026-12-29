@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 640" role="img" aria-labelledby="mascotTitle mascotDesc">
+  <title id="mascotTitle">Spaanse waterhond met krullende vacht</title>
+  <desc id="mascotDesc">Een atletische Spaanse waterhond met dik krullende wollen vacht, driehoekige hangoren met krullen, baard en snor rond de snuit, ogen die onder de vacht uitkomen en een aparte staart.</desc>
+
+  <style>
+    svg {
+      --fur: #8B5A3C;
+      --fur-dark: #5E3A27;
+      --fur-light: #B98560;
+      --ink: #2B2118;
+    }
+    .fur {
+      fill: var(--fur);
+      stroke: var(--ink);
+      stroke-width: 6;
+      stroke-linejoin: round;
+    }
+    .fur-light {
+      fill: var(--fur-light);
+      stroke: var(--ink);
+      stroke-width: 4;
+      stroke-linejoin: round;
+    }
+    .fur-dark {
+      fill: var(--fur-dark);
+    }
+    .ink {
+      fill: var(--ink);
+    }
+    .curl {
+      fill: var(--fur);
+      stroke: var(--ink);
+      stroke-width: 4;
+    }
+    .curl-light {
+      fill: var(--fur-light);
+      stroke: var(--ink);
+      stroke-width: 3;
+    }
+    .spiral {
+      fill: none;
+      stroke: var(--fur-dark);
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+    #staart {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    #ore-link,
+    #ore-rechts {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+    }
+    #ogen {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #staart {
+        animation: wag 2.4s ease-in-out infinite;
+      }
+      #ore-link,
+      #ore-rechts {
+        animation: ear 3.6s ease-in-out infinite;
+      }
+      #ogen .eye {
+        animation: blink 4.5s infinite;
+      }
+    }
+    @keyframes wag {
+      0%,
+      100% {
+        transform: rotate(-4deg);
+      }
+      50% {
+        transform: rotate(6deg);
+      }
+    }
+    @keyframes ear {
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(-4deg);
+      }
+    }
+    @keyframes blink {
+      0%,
+      92%,
+      100% {
+        transform: scaleY(1);
+      }
+      95% {
+        transform: scaleY(0.08);
+      }
+    }
+  </style>
+
+  <!-- Staart apart, achter het lijf. -->
+  <g id="staart">
+    <path d="M330 470 C390 485 445 420 432 345 C424 300 392 282 374 300"
+          fill="none" stroke="var(--fur)" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="374" cy="300" r="24" class="fur"/>
+    <path d="M360 292 C368 286 380 290 384 300 C387 309 381 316 372 316 C365 316 360 310 360 302"
+          class="spiral"/>
+  </g>
+
+  <!-- Benen, onder het lijf. -->
+  <g>
+    <rect x="140" y="462" width="58" height="118" rx="28" class="fur"/>
+    <rect x="224" y="452" width="62" height="128" rx="30" class="fur"/>
+    <rect x="312" y="452" width="62" height="128" rx="30" class="fur"/>
+    <rect x="386" y="462" width="58" height="118" rx="28" class="fur"/>
+    <ellipse cx="169" cy="582" rx="38" ry="22" class="fur"/>
+    <ellipse cx="255" cy="584" rx="40" ry="23" class="fur"/>
+    <ellipse cx="343" cy="584" rx="40" ry="23" class="fur"/>
+    <ellipse cx="415" cy="582" rx="38" ry="22" class="fur"/>
+  </g>
+
+  <!-- Lichaam: atletisch, geen puppyverhoudingen. -->
+  <path d="M260 210 C210 210 175 250 170 310 C165 370 180 440 215 490 C240 520 285 525 315 495 C350 460 360 380 345 310 C335 255 305 210 260 210 Z"
+        class="fur"/>
+
+  <!-- Zichtbare lokken op het lijf. -->
+  <g id="lichaamslokken">
+    <circle cx="208" cy="330" r="18" class="curl-light"/>
+    <path d="M198 326 C204 320 214 324 214 332 C214 340 204 344 198 338" class="spiral"/>
+    <circle cx="252" cy="382" r="16" class="curl-light"/>
+    <path d="M244 378 C250 372 260 376 260 384 C260 392 250 396 244 390" class="spiral"/>
+    <circle cx="304" cy="338" r="18" class="curl-light"/>
+    <path d="M294 334 C300 328 310 332 310 340 C310 348 300 352 294 346" class="spiral"/>
+    <circle cx="224" cy="432" r="16" class="curl-light"/>
+    <path d="M216 428 C222 422 232 426 232 434 C232 442 222 446 216 440" class="spiral"/>
+    <circle cx="292" cy="442" r="17" class="curl-light"/>
+    <path d="M284 438 C290 432 300 436 300 444 C300 452 290 456 284 450" class="spiral"/>
+    <circle cx="194" cy="392" r="13" class="curl-light"/>
+    <path d="M188 389 C193 384 201 388 201 395 C201 402 193 406 188 400" class="spiral"/>
+  </g>
+
+  <!-- Hangoren met krullen, achter de kop. -->
+  <g id="ore-link">
+    <path d="M172 246 L88 372 L142 442 L206 330 Z" class="fur"/>
+    <circle cx="128" cy="404" r="18" class="curl"/>
+    <circle cx="158" cy="428" r="16" class="curl"/>
+    <circle cx="186" cy="414" r="14" class="curl"/>
+  </g>
+  <g id="ore-rechts">
+    <path d="M340 246 L424 372 L370 442 L306 330 Z" class="fur"/>
+    <circle cx="384" cy="404" r="18" class="curl"/>
+    <circle cx="354" cy="428" r="16" class="curl"/>
+    <circle cx="326" cy="414" r="14" class="curl"/>
+  </g>
+
+  <!-- Kop. -->
+  <ellipse cx="260" cy="270" rx="142" ry="152" class="fur"/>
+
+  <!-- Krullen over de kop. -->
+  <g>
+    <circle cx="176" cy="172" r="24" class="curl"/>
+    <circle cx="214" cy="142" r="26" class="curl"/>
+    <circle cx="260" cy="130" r="28" class="curl"/>
+    <circle cx="306" cy="142" r="26" class="curl"/>
+    <circle cx="344" cy="172" r="24" class="curl"/>
+    <circle cx="146" cy="238" r="22" class="curl"/>
+    <circle cx="374" cy="238" r="22" class="curl"/>
+    <circle cx="138" cy="318" r="20" class="curl"/>
+    <circle cx="382" cy="318" r="20" class="curl"/>
+    <path d="M246 150 C254 142 268 146 268 156 C268 165 256 169 248 163" class="spiral"/>
+    <path d="M318 190 C326 182 340 186 340 196 C340 205 328 209 320 203" class="spiral"/>
+    <path d="M188 268 C196 260 210 264 210 274 C210 283 198 287 190 281" class="spiral"/>
+  </g>
+
+  <!-- Ogen: open, blij en hongerig als groepen. Stand altijd open. -->
+  <g id="ogen">
+    <g id="ogen-open">
+      <ellipse class="eye ink" cx="214" cy="278" rx="20" ry="27"/>
+      <circle cx="207" cy="268" r="7" fill="#FFFFFF"/>
+      <ellipse class="eye ink" cx="306" cy="278" rx="20" ry="27"/>
+      <circle cx="299" cy="268" r="7" fill="#FFFFFF"/>
+      <ellipse cx="214" cy="262" rx="27" ry="20" class="fur"/>
+      <ellipse cx="306" cy="262" rx="27" ry="20" class="fur"/>
+    </g>
+    <g id="ogen-blij" style="display:none">
+      <path d="M192 282 Q214 258 236 282" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M284 282 Q306 258 328 282" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g id="ogen-hongerig" style="display:none">
+      <ellipse class="eye ink" cx="214" cy="288" rx="17" ry="22"/>
+      <ellipse class="eye ink" cx="306" cy="288" rx="17" ry="22"/>
+      <path d="M196 250 Q214 242 232 250" fill="none" stroke="var(--fur-dark)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M288 250 Q306 242 324 250" fill="none" stroke="var(--fur-dark)" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Snuit, neus, mond, baard en snor. -->
+  <g>
+    <ellipse cx="260" cy="360" rx="82" ry="55" class="fur-light"/>
+    <path d="M260 322 C274 322 286 332 286 344 C286 360 260 376 260 376 C260 376 234 360 234 344 C234 332 246 322 260 322 Z"
+          class="ink"/>
+    <path d="M260 376 L260 392" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M228 398 Q260 428 292 398" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g id="baard">
+    <path d="M196 392 C184 436 212 486 258 496 C304 506 338 462 332 410 C328 382 304 372 260 372 C216 372 204 380 196 392 Z"
+          class="fur"/>
+    <circle cx="226" cy="474" r="18" class="curl"/>
+    <circle cx="260" cy="490" r="20" class="curl"/>
+    <circle cx="294" cy="474" r="18" class="curl"/>
+  </g>
+
+  <g id="snor">
+    <path d="M188 360 C164 352 148 372 164 392 C176 406 198 400 204 382"
+          fill="none" stroke="var(--fur-dark)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M332 360 C356 352 372 372 356 392 C344 406 322 400 316 382"
+          fill="none" stroke="var(--fur-dark)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="158" cy="392" r="12" class="fur"/>
+    <circle cx="364" cy="392" r="12" class="fur"/>
+  </g>
+</svg>

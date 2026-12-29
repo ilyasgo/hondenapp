@@ -1,2 +1,5 @@
 # Bronbestanden van de lettertypen; de app gebruikt de verkleinde woff2-subsets.
 fonts/*.ttf
+
+# Lokaal hulpscript om de referentie-PNG's te maken; hoort niet in de PWA.
+make_screens.py

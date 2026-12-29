@@ -1,5 +1,5 @@
 /* Hondenapp service worker: app-schil offline beschikbaar, netwerk eerst voor eigen bestanden. */
-const CACHE_NAAM = 'hondenapp-v1';
+const CACHE_NAAM = 'hondenapp-v2';
 const KERN = [
   './',
   './index.html',
