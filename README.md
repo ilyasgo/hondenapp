@@ -22,8 +22,9 @@ Open daarna http://localhost:8123 in een browser op 390x844.
 - `style.css` - designtokens, dag- en nachtthema, indeling 390x844, animaties
 - `app.js` - toestandslogica, localStorage, meldingen, ongedaan maken, foutmeldingen
 - `manifest.json` - PWA-manifest
-- `serviceworker.js` - cache `hondenapp-v2` voor de app-schil
+- `serviceworker.js` - cache `hondenapp-v3` voor de app-schil
 - `icon.svg`
+- `icons/192.png`, `icons/512.png`, `icons/512-maskable.png`, `apple-touch-icon.png` - PWA-icoontjes als PNG (192, 512, maskable 512 en 180 px)
 - `design-spec.md`, `copydeck.md`, `mascot.svg` - ontwerp en teksten van Designer
 - `01-wachten.png` t/m `04-alles-gegeven.png`, `contact-sheet.png` - visuele referenties op 390x844
 
