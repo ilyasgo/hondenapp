@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Houd bij of je hond zijn ochtend- en avondeten heeft gekregen.">
+  <meta name="theme-color" content="#FFF6E9">
+  <title>Hondenapp</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app" data-status="wachten">
+    <header class="kop">
+      <p class="merk">Hondenapp</p>
+      <h1>Voeding vandaag</h1>
+    </header>
+
+    <main class="inhoud">
+      <section class="statuskaart" aria-labelledby="status-titel">
+        <p class="status-etiket" id="status-titel">Status</p>
+        <p class="status-waarde" id="status-waarde" data-status="wachten">Nog wachten</p>
+      </section>
+
+      <section class="maaltijd maaltijd-ochtend" data-meal="ochtend" data-state="wachten" aria-labelledby="ochtend-titel">
+        <div class="maaltijd-kop">
+          <h2 id="ochtend-titel">Ochtendeten</h2>
+          <p class="deadline">Voor 10:00</p>
+        </div>
+        <p class="maaltijd-status" data-role="state" data-state="wachten">Nog wachten</p>
+        <button class="knop knop-geef" type="button" data-action="toggle" data-meal="ochtend" aria-pressed="false">Geef ochtendeten</button>
+      </section>
+
+      <section class="maaltijd maaltijd-avond" data-meal="avond" data-state="wachten" aria-labelledby="avond-titel">
+        <div class="maaltijd-kop">
+          <h2 id="avond-titel">Avondeten</h2>
+          <p class="deadline">Voor 22:00</p>
+        </div>
+        <p class="maaltijd-status" data-role="state" data-state="wachten">Nog wachten</p>
+        <button class="knop knop-geef" type="button" data-action="toggle" data-meal="avond" aria-pressed="false">Geef avondeten</button>
+      </section>
+
+      <div class="berichten" aria-live="polite">
+        <p class="bericht" id="melding" role="status"></p>
+        <p class="bericht bericht-fout" id="foutmelding" role="alert" hidden></p>
+      </div>
+
+      <section class="meldingen" aria-label="Meldingen">
+        <button class="knop knop-secundair" id="notificaties-knop" type="button" data-action="notifications">Meldingen aanzetten</button>
+        <p class="hint" id="notificatie-status">Meldingen staan uit.</p>
+        <p class="hint">Meldingen werken alleen als de app open of recent gebruikt is.</p>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">Deze app heeft JavaScript nodig.</p>
+  </noscript>
+</body>
+</html>

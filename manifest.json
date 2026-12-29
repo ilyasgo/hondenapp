@@ -1,0 +1,21 @@
+{
+  "name": "Hondenapp",
+  "short_name": "Hondenapp",
+  "description": "Houd bij of je hond zijn ochtend- en avondeten heeft gekregen.",
+  "lang": "nl",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6E9",
+  "theme_color": "#FFF6E9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

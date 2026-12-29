@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hondenapp">
+  <rect width="512" height="512" rx="112" fill="#F2762E"/>
+  <g fill="#FFF6E9">
+    <ellipse cx="146" cy="212" rx="42" ry="56" transform="rotate(-20 146 212)"/>
+    <ellipse cx="218" cy="156" rx="42" ry="58" transform="rotate(-7 218 156)"/>
+    <ellipse cx="294" cy="156" rx="42" ry="58" transform="rotate(7 294 156)"/>
+    <ellipse cx="366" cy="212" rx="42" ry="56" transform="rotate(20 366 212)"/>
+    <path d="M256 264c-62 0-116 54-116 108 0 40 30 64 68 64 24 0 34-12 48-12s24 12 48 12c38 0 68-24 68-64 0-54-54-108-116-108z"/>
+  </g>
+</svg>
