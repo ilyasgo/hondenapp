@@ -10,6 +10,15 @@
   const MELDING_DUUR_MS = 6000;
   const FOUT_DUUR_MS = 8000;
   const THEMA_KLEUR = { dag: '#FFF6E9', nacht: '#1B2030' };
+  const KLEUREN = {
+    bruin: { naam: 'Bruin', vacht: '#8B5A3C', donker: '#5E3A27', licht: '#B98560' },
+    zwart: { naam: 'Zwart', vacht: '#3A322C', donker: '#241F1B', licht: '#6B5B4D' },
+    beige: { naam: 'Beige', vacht: '#C9A47A', donker: '#94704C', licht: '#E0C39C' },
+    'wit-bont': { naam: 'Wit-bont', vacht: '#F3E9DC', donker: '#B9A995', licht: '#FFFFFF' }
+  };
+  const KLEUR_SLEUTEL = 'hondenapp:vechtkleur:v1';
+  const GEMIST_SLEUTEL = 'hondenapp:gemist:v1';
+  const MELING_RUIS_MINUTEN = 5;
   const ALT_TEKST = {
     'wachten': 'Spaanse waterhond met krullende bruine vacht die hoopvol naar boven kijkt, voor een lege voerbak.',
     'gegeven': 'Spaanse waterhond met krullende bruine vacht die blij kijkt met dichtgezette ogen, naast een volle voerbak met een zichtbaar vinkje.',
@@ -25,7 +34,11 @@
     pill: document.getElementById('status-pill'),
     pillTekst: document.getElementById('pill-tekst'),
     inleiding: document.getElementById('inleiding'),
+    titel: document.getElementById('titel'),
     mascotTitel: document.getElementById('mascot-titel'),
+    mascot: document.getElementById('mascot'),
+    kleurKnopen: document.querySelectorAll('.kleur-knop'),
+    kleurStatus: document.getElementById('kleur-status'),
     infobalk: document.getElementById('infobalk'),
     infoTekst: document.getElementById('info-tekst'),
     bannerRegel1: document.getElementById('banner-regel1'),
@@ -39,6 +52,7 @@
   };
 
   let opslag = { versie: 1, dagen: {} };
+  let gemist = {};
   let meldingTimer = null;
   let foutTimer = null;
   let laatsteMinuut = '';
@@ -112,6 +126,25 @@
   function bewaarOpslag() {
     try {
       window.localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(opslag));
+      return true;
+    } catch (fout) {
+      return false;
+    }
+  }
+
+  function laadGemist() {
+    try {
+      const ruw = window.localStorage.getItem(GEMIST_SLEUTEL);
+      gemist = ruw ? JSON.parse(ruw) : {};
+      if (!gemist || typeof gemist !== 'object' || Array.isArray(gemist)) gemist = {};
+    } catch (fout) {
+      gemist = {};
+    }
+  }
+
+  function bewaarGemist() {
+    try {
+      window.localStorage.setItem(GEMIST_SLEUTEL, JSON.stringify(gemist));
       return true;
     } catch (fout) {
       return false;
@@ -246,6 +279,7 @@
     elementen.pill.dataset.status = toestand.status;
     elementen.pillTekst.textContent = teksten.pill;
     elementen.inleiding.textContent = teksten.inleiding;
+    elementen.titel.textContent = teksten.kop.join(' ');
     elementen.mascotTitel.textContent = ALT_TEKST[toestand.status];
 
     elementen.infobalk.dataset.soort = teksten.soort;
@@ -270,6 +304,46 @@
 
     if (opties && opties.animatie === 'geven') {
       startAnimatie(toestand.status);
+    }
+  }
+
+  /* ===== Vachtkleur ===== */
+
+  function pasKleurToe(id) {
+    const kleur = KLEUREN[id] || KLEUREN.bruin;
+    elementen.mascot.style.setProperty('--fur', kleur.vacht);
+    elementen.mascot.style.setProperty('--fur-dark', kleur.donker);
+    elementen.mascot.style.setProperty('--fur-light', kleur.licht);
+    elementen.mascot.style.setProperty('--ink', '#2B2118');
+    elementen.kleurKnopen.forEach(function (knop) {
+      knop.setAttribute('aria-pressed', knop.dataset.kleur === id ? 'true' : 'false');
+    });
+    if (elementen.kleurStatus) elementen.kleurStatus.textContent = 'Vacht: ' + kleur.naam + '.';
+    return kleur.naam;
+  }
+
+  function laadKleur() {
+    let id = 'bruin';
+    try {
+      const ruw = window.localStorage.getItem(KLEUR_SLEUTEL);
+      if (ruw && KLEUREN[ruw]) id = ruw;
+    } catch (fout) {
+      // Standaard blijven: bruin.
+    }
+    pasKleurToe(id);
+  }
+
+  function kiesKleur(id) {
+    if (!KLEUREN[id]) return;
+    let bewaard = true;
+    try {
+      window.localStorage.setItem(KLEUR_SLEUTEL, id);
+    } catch (fout) {
+      bewaard = false;
+    }
+    pasKleurToe(id);
+    if (!bewaard && elementen.kleurStatus) {
+      elementen.kleurStatus.textContent = 'Kleur gekozen, maar niet bewaard. Bij een herladen wordt de standaard bruin gebruikt.';
     }
   }
 
@@ -449,6 +523,56 @@
     }
   }
 
+  async function stuurGemisteMelding(maaltijd, dagSleutel) {
+    const titel = maaltijd.titel + ' gemist';
+    const opties = {
+      body: 'Het is al ' + maaltijd.deadlineTekst + ' en je hond heeft nog niet gegeten. Geef het nu en vink aan.',
+      tag: 'hondenapp-gemist-' + maaltijd.id + '-' + dagSleutel,
+      icon: new URL('./icon.svg', document.baseURI).href,
+      lang: 'nl'
+    };
+
+    try {
+      if ('serviceWorker' in navigator) {
+        const registratie = await navigator.serviceWorker.getRegistration();
+        if (registratie && typeof registratie.showNotification === 'function') {
+          await registratie.showNotification(titel, opties);
+          return true;
+        }
+      }
+    } catch (fout) {
+      // Val terug op de Notification-constructor.
+    }
+
+    try {
+      new window.Notification(titel, opties);
+      return true;
+    } catch (fout) {
+      return false;
+    }
+  }
+
+  function controleerGemisteMaaltijden(nu) {
+    if (!meldingenOndersteund() || window.Notification.permission !== 'granted') return;
+
+    const sleutelDag = datumSleutel(nu);
+    const minuten = nu.getHours() * 60 + nu.getMinutes();
+
+    MAALTIJDEN.forEach(function (maaltijd) {
+      const dag = opslag.dagen[sleutelDag] || legeDag();
+      if (dag[maaltijd.id].gegeven === true) return;
+
+      const sleutel = sleutelDag + '|' + maaltijd.id;
+      if (gemist[sleutel]) return;
+      if (minuten < maaltijd.deadline || minuten >= maaltijd.deadline + MELING_RUIS_MINUTEN) return;
+
+      gemist[sleutel] = { tijd: nu.toISOString() };
+      bewaarGemist();
+      void stuurGemisteMelding(maaltijd, sleutelDag);
+      toonMelding(maaltijd.titel + ' gemist om ' + maaltijd.deadlineTekst + '.');
+    });
+  }
+
   function tril() {
     try {
       if (typeof navigator.vibrate === 'function') navigator.vibrate(30);
@@ -502,6 +626,11 @@
     toonFout('');
     dag[id] = { gegeven: false, tijd: null };
     const bewaard = bewaarOpslag();
+    const sleutelGemist = datumSleutel(nu) + '|' + id;
+    if (gemist[sleutelGemist]) {
+      delete gemist[sleutelGemist];
+      bewaarGemist();
+    }
     render(nu);
     toonMelding(maaltijd.titel + ' ongedaan gemaakt.');
     if (!bewaard) toonFout('Opslaan lukt niet. Je vinkje is niet bewaard.');
@@ -568,6 +697,7 @@
 
   function tik() {
     const nu = new Date();
+    controleerGemisteMaaltijden(nu);
     const minuut = datumSleutel(nu) + ' ' + formatteerKlok(nu);
     if (minuut !== laatsteMinuut) render(nu);
   }
@@ -580,6 +710,12 @@
     });
 
     elementen.notificatieKnop.addEventListener('click', zetMeldingenAan);
+
+    elementen.kleurKnopen.forEach(function (knop) {
+      knop.addEventListener('click', function () {
+        kiesKleur(knop.dataset.kleur);
+      });
+    });
 
     window.addEventListener('storage', function (gebeurtenis) {
       if (gebeurtenis.key !== OPSLAG_SLEUTEL) return;
@@ -611,7 +747,10 @@
     pasSchaalAan();
     koppelEvents();
     const uitkomst = laadOpslag();
+    laadGemist();
+    laadKleur();
     render();
+    controleerGemisteMaaltijden(new Date());
     renderNotificaties();
     if (!uitkomst.gelukt) {
       toonFout('Gegevens niet leesbaar. Je begint opnieuw.');

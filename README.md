@@ -4,9 +4,13 @@ Simpele PWA die bijhoudt of de hond zijn ochtendeten (voor 10:00) en avondeten (
 
 Online: https://ilyasgo.github.io/hondenapp/
 
-## Status: fase B
+## Status: fase C
 
-Gebouwd: applicatieschil op 390x844 volgens `design-spec.md`, mascotte als inline SVG met vier stemmingen (wachten, gegeven, te laat, alles gegeven), dag- en nachtthema, animaties met `prefers-reduced-motion` en een ruststand voor trage toestellen, vinken en ongedaan maken voor ochtend en avond, opslag in localStorage, staat behouden na herladen, melding bij afvinken met in-app bevestiging en browser-notificatie, meldingen aanzetten onder het scherm, korte Nederlandse foutmeldingen en een service worker voor offline gebruik.
+Gebouwd: applicatieschil op 390x844 volgens `design-spec.md`, mascotte als inline SVG met vier stemmingen (wachten, gegeven, te laat, alles gegeven), dag- en nachtthema, animaties met `prefers-reduced-motion` en een ruststand voor trage toestellen, vinken en ongedaan maken voor ochtend en avond, opslag in localStorage, staat behouden na herladen, melding bij afvinken met in-app bevestiging en browser-notificatie, meldingen aanzetten onder het scherm, vachtkleurkeuze (bruin, zwart, beige, wit-bont) die bewaard blijft na herladen, een gemiste-maaltijd-melding om 10:00 en 22:00 als de maaltijd nog niet is afgevinkt terwijl de app open is, korte Nederlandse foutmeldingen en een service worker voor offline gebruik.
+
+## Meldingen bij een gemiste maaltijd
+
+De app controleert elke minuut of het 10:00 of 22:00 is en de betreffende maaltijd nog niet is afgevinkt. Dan stuurt hij een browsernotificatie en toont een korte in-app melding. De melding gebeurt zodra de app open is; op GitHub Pages kan een statische site geen melding sturen als de app volledig gesloten of afgesloten is. Voor een melding bij een gesloten app is een pushserver of een native app nodig, en die zit bewust niet in dit project.
 
 ## Lokaal draaien
 

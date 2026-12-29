@@ -271,6 +271,17 @@
     <p class="hulp-hint">Meldingen werken alleen als de app open of recent gebruikt is.</p>
   </section>
 
+  <section class="hulp hulp-kleur" aria-labelledby="vachtkleur-titel">
+    <h2 id="vachtkleur-titel">Vachtkleur</h2>
+    <div class="kleur-knoppen" role="group" aria-label="Vachtkleur">
+      <button class="kleur-knop" type="button" data-kleur="bruin" aria-pressed="true" aria-label="Bruin" style="--kleur:#8B5A3C"></button>
+      <button class="kleur-knop" type="button" data-kleur="zwart" aria-pressed="false" aria-label="Zwart" style="--kleur:#3A322C"></button>
+      <button class="kleur-knop" type="button" data-kleur="beige" aria-pressed="false" aria-label="Beige" style="--kleur:#C9A47A"></button>
+      <button class="kleur-knop" type="button" data-kleur="wit-bont" aria-pressed="false" aria-label="Wit-bont" style="--kleur:#F3E9DC"></button>
+    </div>
+    <p class="hulp-status" id="kleur-status" aria-live="polite">Vacht: bruin.</p>
+  </section>
+
   <div class="toasts">
     <p class="toast" id="melding" role="status" aria-live="polite"></p>
     <p class="toast toast-fout" id="foutmelding" role="alert" hidden></p>

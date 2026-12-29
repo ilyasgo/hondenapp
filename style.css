@@ -1178,6 +1178,41 @@ body[data-thema="nacht"] {
   font-weight: 400;
 }
 
+/* ===== Vachtkleurkeuze ===== */
+
+.kleur-knoppen {
+  display: flex;
+  gap: 10px;
+  margin-top: var(--space-2);
+}
+
+.kleur-knop {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid rgba(43, 33, 24, 0.18);
+  border-radius: 50%;
+  background: var(--kleur);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.kleur-knop[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+}
+
+.kleur-knop:active {
+  transform: scale(0.98);
+}
+
+.kleur-knop:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
 /* ===== Toasts (overlay, verschuift de layout niet) ===== */
 
 .toasts {
